@@ -2,6 +2,18 @@ const form = document.getElementById("search-form");
 const cityInput = document.getElementById("city-input");
 const statusText = document.getElementById("status");
 
+function describeWeather(code) {
+  if (code === 0) return "Clear sky";
+  if (code <= 3) return "Cloudy";
+  if (code <= 48) return "Foggy";
+  if (code <= 67) return "Rain or drizzle";
+  if (code <= 77) return "Snow";
+  if (code <= 82) return "Rain showers";
+  if (code <= 86) return "Snow showers";
+  if (code <= 99) return "Thunderstorm";
+  return "Unknown";
+}
+
 async function getWeather(city) {
 
   statusText.textContent = "Loading...";
@@ -23,6 +35,7 @@ async function getWeather(city) {
 
   document.getElementById("city-name").textContent = place.name;
   document.getElementById("temperature").textContent = data.current.temperature_2m + "°C";
+  document.getElementById("condition").textContent = describeWeather(data.current.weather_code);
   statusText.textContent = "";
 }
 catch (error) {
